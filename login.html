@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrar | Bucho Cheio</title><link rel="stylesheet" href="css/estilo.css"></head>
+<body><header class="cabecalho"><div class="container topo"><a class="marca" href="index.html">Bucho Cheio</a><nav><a href="index.html">Início</a><a href="cardapio.html">Cardápio</a></nav></div></header>
+<main class="container secao"><p class="sobretitulo">Bem-vindo de volta</p><h1>Entrar ou criar conta</h1>
+<div class="checkout-grid"><form id="form-login" class="painel-form"><h2>Acessar minha conta</h2>
+<label>E-mail<input name="email" type="email" required autocomplete="email"></label><label>Senha<input name="senha" type="password" required minlength="6" autocomplete="current-password"></label>
+<button class="botao" type="submit">Entrar</button><button class="botao botao-secundario" id="btn-cadastro" type="button">Criar minha conta</button><button class="link-voltar" id="btn-recuperar" type="button">Esqueci minha senha</button>
+<p id="msg-login" class="aviso" aria-live="polite">Para ativar o login, configure o Firebase em js/firebase-config.js e habilite E-mail/senha no Authentication.</p></form></div></main>
+<footer><div class="container">© 2026 Bucho Cheio. Todos os direitos reservados.</div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/firebase-init.js"></script><script src="js/login.js"></script></body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finalizar pedido | Bucho Cheio</title><link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="cabecalho"><div class="container topo"><a class="marca" href="index.html">Bucho Cheio</a>
+<nav><a href="index.html">Início</a><a href="cardapio.html">Cardápio</a><a href="carrinho.html">Carrinho</a><span id="area-conta"><a href="login.html">Entrar</a></span></nav></div></header>
+<main class="container secao">
+<p class="sobretitulo">Só falta mais um passo</p><h1>Finalizar pedido</h1>
+<div class="checkout-grid">
+<form id="form-checkout" class="painel-form">
+<label>Nome completo<input name="nome" required autocomplete="name"></label>
+<label>Telefone<input name="telefone" required type="tel" autocomplete="tel" placeholder="(83) 99999-9999"></label>
+<label>Endereço de entrega<input name="endereco" required autocomplete="street-address"></label>
+<label>Complemento (opcional)<input name="complemento"></label>
+<label>Observações<textarea name="observacoes" rows="3"></textarea></label>
+<button class="botao" type="submit">Enviar pedido pelo aplicativo</button>
+<button class="botao botao-secundario" id="btn-whatsapp" type="button">Enviar pedido pelo WhatsApp</button>
+<p class="aviso">O envio pelo aplicativo depende da configuração do Firebase. O WhatsApp depende do número da pizzaria no arquivo js/firebase-config.js.</p>
+</form>
+<aside class="resumo"><h2>Seu pedido</h2><div id="resumo-checkout"></div><div class="linha-total"><span>Total</span><strong id="total-checkout">R$ 0,00</strong></div></aside>
+</div><div id="mensagem-checkout" aria-live="polite"></div>
+</main><footer><div class="container">© 2026 Bucho Cheio. Todos os direitos reservados.</div></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/firebase-init.js"></script><script src="js/auth.js"></script>
+<script src="js/carrinho.js"></script><script src="js/checkout.js"></script>
+</body></html>

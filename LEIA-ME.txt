@@ -1,0 +1,1 @@
+Bucho Cheio\n\n1) Extraia a pasta.\n2) Abra a pasta bucho-cheio no VS Code.\n3) Leia CONFIGURACAO.md antes de testar login e pedidos.\n4) Execute index.html com Live Server.\n\nA integração Firebase e o WhatsApp exigem configuração com os dados reais da pizzaria.\n
