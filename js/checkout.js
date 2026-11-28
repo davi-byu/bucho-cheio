@@ -1,5 +1,6 @@
-document.addEventListener("DOMContentLoaded", () => {
-  if (!exigirLogin("checkout.html")) return;
+document.addEventListener("DOMContentLoaded", async () => {
+  const autorizado = await exigirLogin("checkout.html");
+  if (!autorizado) return;
   const form = document.getElementById("form-checkout");
   if (!form) return;
   const itens = (() => { try { return JSON.parse(localStorage.getItem("buchoCheioCarrinho") || "[]"); } catch { return []; } })();
@@ -28,14 +29,15 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    if (!window.firebaseConfigurado || !window.db || !auth.currentUser) {
+    const usuario = await aguardarEstadoAutenticacao();
+    if (!window.firebaseConfigurado || !window.db || !usuario) {
       msg.className = "aviso";
       msg.textContent = "Configure o Firebase (js/firebase-config.js) e entre na sua conta para registrar pedidos online.";
       return;
     }
     try {
       const pedido = dadosPedido();
-      pedido.uid = auth.currentUser.uid;
+      pedido.uid = usuario.uid;
       const ref = await db.collection("pedidos").add(pedido);
       localStorage.removeItem("buchoCheioCarrinho");
       msg.className = "mensagem-sucesso";

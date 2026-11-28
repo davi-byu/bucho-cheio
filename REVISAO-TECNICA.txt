@@ -1,0 +1,21 @@
+BUCHO CHEIO — REVISÃO TÉCNICA
+
+Correções aplicadas nesta versão:
+1. A proteção do carrinho e checkout agora aguarda o Firebase restaurar a sessão antes de redirecionar o visitante.
+2. O envio do pedido confirma novamente a sessão autenticada antes de gravar o UID no Firestore.
+3. Foram corrigidas sequências literais de quebra de linha antes de tags script em páginas HTML.
+4. Foi incluído firestore.rules com regras restritas para criação e leitura dos próprios pedidos.
+
+AÇÕES OBRIGATÓRIAS NO FIREBASE:
+- Abrir Firestore Database > Regras.
+- Publicar o conteúdo do arquivo firestore.rules.
+- Testar login, checkout e histórico no domínio GitHub Pages.
+
+PENDÊNCIAS:
+- Informar o número real do WhatsApp em js/firebase-config.js.
+- O painel admin.html é demonstrativo e NÃO está protegido por função administrativa nem sincroniza produtos com o Firestore. Não o utilize para administrar a loja em produção.
+- O catálogo continua sendo carregado de js/produtos.js.
+- O ZIP não permite confirmar as regras atualmente publicadas no Console Firebase.
+
+SEGURANÇA:
+A configuração Web do Firebase é pública. Nunca coloque service-account JSON, chave privada ou credenciais administrativas neste site.

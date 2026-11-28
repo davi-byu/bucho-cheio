@@ -64,7 +64,8 @@ function atualizarContador() {
   const el=document.getElementById("contador-carrinho");
   if(el) el.textContent=obterCarrinho().reduce((s,p)=>s+(Number(p.quantidade)||0),0);
 }
-document.addEventListener("DOMContentLoaded", () => {
-  if (!exigirLogin("carrinho.html")) return;
+document.addEventListener("DOMContentLoaded", async () => {
+  const autorizado = await exigirLogin("carrinho.html");
+  if (!autorizado) return;
   exibirCarrinho();
 });

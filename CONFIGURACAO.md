@@ -46,3 +46,12 @@ Abra a pasta `bucho-cheio` no VS Code e use o Live Server em `index.html`. Como 
 - O painel `admin.html` ainda é demonstrativo e salva produtos apenas no navegador. Ele **não** possui autenticação administrativa nem gravação de catálogo no Firestore.
 - Não há integração de pagamento online, cálculo de frete, notificações em tempo real ou status operacional do pedido nesta versão.
 - Não publique como loja pronta para produção antes de configurar e testar Firebase, regras, WhatsApp, política de privacidade e dados comerciais.
+
+## 6. Regras do Firestore para pedidos
+O arquivo `firestore.rules` na raiz contém regras iniciais restritas: um cliente autenticado só pode criar pedidos com o próprio UID e ler os próprios pedidos. No Console Firebase, abra **Firestore Database > Regras**, substitua o conteúdo pelas regras desse arquivo e clique em **Publicar**. Não habilite leitura/gravação geral.
+
+## 7. Limitações que ainda precisam de configuração
+- O painel `admin.html` continua sendo demonstrativo e grava produtos somente no navegador. Não use para administrar a loja em produção.
+- Não há controle de função administrativa no servidor nesta versão.
+- O número comercial do WhatsApp ainda precisa ser informado em `js/firebase-config.js`.
+- Teste cadastro, login, criação de pedido e histórico no domínio publicado depois de publicar as regras acima.

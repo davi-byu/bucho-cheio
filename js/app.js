@@ -44,11 +44,9 @@ function renderizarProdutos(alvo, limite) {
   const produtos = produtosDisponiveis();
   (limite ? produtos.slice(0, limite) : produtos).forEach(p => container.appendChild(criarCardProduto(p)));
 }
-function adicionarProduto(produto) {
-  if (!exigirLogin("carrinho.html")) {
-    alert("Entre ou crie sua conta para adicionar produtos ao carrinho.");
-    return;
-  }
+async function adicionarProduto(produto) {
+  const autorizado = await exigirLogin("carrinho.html");
+  if (!autorizado) return;
   const carrinho = obterCarrinhoApp();
   const existente = carrinho.find(p => p.id === produto.id);
   if (existente) { existente.quantidade = (Number(existente.quantidade)||0) + 1; existente.preco = Number(produto.preco); }

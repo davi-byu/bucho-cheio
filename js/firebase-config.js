@@ -14,4 +14,4 @@ window.FIREBASE_CONFIG = {
 
 // Informe o WhatsApp comercial com DDI + DDD, somente números.
 // Exemplo de formato: 5583999999999
-window.WHATSAPP_NUMERO = "COLE_AQUI_O_NUMERO_COM_DDI_E_DDD";
+window.WHATSAPP_NUMERO = "+55 83 996535955";
